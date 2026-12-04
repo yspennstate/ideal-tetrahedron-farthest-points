@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24828468
+
 Duchesne and Simon asked how many points of a hyperbolic simplex can locally or globally maximize the distance to its
 m-skeleton, and where these points lie. The paper answers this for ideal tetrahedra and their edges. The answer
 depends only on the link triangle seen from an ideal vertex. An acute link gives four, two or one maximizers, all
