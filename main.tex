@@ -1,0 +1,528 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Hthree}{\mathbb H^3}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Farthest points from the edges of an ideal tetrahedron]{Farthest points from the edges of an ideal
+tetrahedron}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{51M10, 52B10, 51M16}
+\keywords{ideal tetrahedron, hyperbolic space, distance to the skeleton, disphenoid}
+
+\begin{abstract}
+Duchesne and Simon asked how many points of a hyperbolic simplex can locally or globally maximize the distance to
+its $m$-skeleton, and where these points lie. We answer this for ideal tetrahedra and their edges. The answer depends
+only on the shape of the Euclidean triangle seen from an ideal vertex. If that triangle is acute, the local maxima are
+global and there are four, two or one of them according as one, two or three of its sides are longest; they lie in
+the interior, and the maximal distance $d$ satisfies $\cosh^2d=4\sin^2\alpha/(4\sin^2\alpha-1)$, where $\alpha$ is the
+largest angle. If the triangle is right there are four maxima, one in each face. If it is obtuse there are four global
+maxima, one in each face, or eight when the triangle is isosceles; an obtuse scalene triangle has four or eight local
+maxima according to an explicit inequality. For disphenoids this gives four global maxima when the faces are scalene,
+and two, one, four or eight when the faces are isosceles, depending on the apex angle.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a hyperbolic simplex $\Delta\subset\Hthree$ with edge set $\Delta^{(1)}$, let
+\[
+\delta(\Delta)=\max_{p\in\Delta}d(p,\Delta^{(1)})
+\]
+be the largest distance from a point of $\Delta$ to its edges. Duchesne and Simon~\cite{DS} studied the largest
+distances $\delta^n_m$ from an $n$-simplex to its $m$-skeleton and asked in~\cite[Problem~2.11]{DS} how many distinct
+local and global maximizers there can be and where they can lie. They also stated the counts for the ideal
+tetrahedra whose Klein models are disphenoids~\cite[Example~2.12]{DS}.
+
+We answer the question for every ideal tetrahedron and its edges. Place an ideal vertex at infinity in the upper
+half-space model. The other three vertices form a Euclidean triangle in the boundary plane, the \emph{link triangle};
+its angles are the dihedral angles at the three edges through infinity, and the link triangles of the four vertices
+are similar (Lemma~\ref{lem:klein}). A point is a \emph{local maximizer} if it maximizes $d(\cdot,\Delta^{(1)})$ on a
+neighbourhood in $\Delta$; points are counted individually, including images under isometries of $\Delta$. Duchesne and
+Simon describe candidate maximizers through the sets of faces of the skeleton they are farthest from~\cite[Problem~2.11]{DS};
+the counts below, and the comparison with theirs, refer to the topological notion just defined.
+
+\begin{theorem}\label{thm:main}
+Let $\Delta$ be an ideal tetrahedron in $\Hthree$ with link triangle $L$.
+\begin{enumerate}
+\item If $L$ is acute and exactly $j$ of its sides have the largest length ($j=1,2,3$), then $\Delta$ has $4/j'$ local
+maximizers, where $j'=1,2,4$ respectively, and all of them are global. They lie in the interior of $\Delta$, and
+$\cosh^2\delta(\Delta)=4\sin^2\alpha/(4\sin^2\alpha-1)$, where $\alpha$ is the largest angle of $L$.
+\item If $L$ is right, $\Delta$ has four local maximizers, one in the interior of each face, and all are global.
+\item If $L$ is obtuse and isosceles, $\Delta$ has eight local maximizers, two in the interior of each face, and all
+are global.
+\item If $L$ is obtuse and scalene, $\Delta$ has four global maximizers, one in the interior of each face, and four or
+eight local maximizers, according to the inequality~\eqref{eq:ineq} below.
+\end{enumerate}
+\end{theorem}
+
+So the counts $(\text{local},\text{global})$ are $(4,4)$, $(2,2)$, $(1,1)$ in the acute case, $(4,4)$ in the right
+case, $(8,8)$ in the obtuse isosceles case and $(4,4)$ or $(8,4)$ in the obtuse scalene case. Only the last case has
+local maxima that are not global. In the acute case the maximal distance depends only on the largest angle; for the
+regular ideal tetrahedron $\alpha=\pi/3$ and $\cosh^2\delta=3/2$.
+
+For the inequality in part~(4), normalize $L$ by a similarity so that its obtuse vertex is $D=u+ib$ and the other two
+vertices are $0$ and $1$, so that $0<u<1$ and $0<b^2<u(1-u)$. Then the count is eight if both
+\begin{equation}\label{eq:ineq}
+b^2<\frac{u^2(2-u)}{1+u}\qquad\text{and}\qquad b^2<\frac{(1-u)^2(1+u)}{2-u}
+\end{equation}
+hold, and four otherwise. (The second condition is the first with $u$ replaced by $1-u$.) If $L$ is isosceles then
+$u=1/2$ and both conditions reduce to $b^2<1/4$, which holds; this is part~(3).
+
+\subsection*{Disphenoids}
+A Euclidean tetrahedron inscribed in the unit sphere is the Klein model of an ideal tetrahedron. Duchesne and Simon
+consider those whose incenter and circumcenter coincide, the disphenoids, which have opposite edges of equal length and
+congruent acute faces~\cite[Example~2.12]{DS}. They parametrize the face by an acute triangle $(1,z,-1)$ with
+$\operatorname{Im}z>0$, $-1<\operatorname{Re}z<1$ and $|z|>1$, and state that the number of (local, global) maximizers
+is $(1,1)$ for equilateral faces,
+$(4,4)$ for strictly isosceles faces ($\operatorname{Re}z=0$) and $(4,1)$ for generic faces. In
+Section~\ref{sec:disphenoid} we show that the link triangle of a disphenoid has sides proportional to the squares of
+the sides of its face. Every ideal tetrahedron arises in this way (Remark~\ref{rem:all}). With Theorem~\ref{thm:main}
+this gives the following.
+
+\begin{corollary}\label{cor:disphenoid}
+Let $\Delta$ be the ideal tetrahedron whose Klein model is the disphenoid with face $(1,z,-1)$.
+\begin{enumerate}
+\item If the face is scalene, then $\Delta$ has four global maximizers; the number of local maximizers is four when the
+link triangle is acute or right, and four or eight when it is obtuse, and both values occur: $z=0.3+1.2i$ gives
+$(4,4)$ and $z=-0.2+1.1i$ gives $(8,4)$.
+\item If the face is isosceles, written with $z=iy$, $y>1$, and with apex angle $\beta$ at $z$, the counts are $(2,2)$
+for $\beta<60^\circ$ ($y>\sqrt3$), $(1,1)$ for $\beta=60^\circ$, $(4,4)$ for
+$60^\circ<\beta\le\arccos(1-1/\sqrt2)\approx72.97^\circ$ ($\sqrt{2\sqrt2-1}\le y<\sqrt3$) and $(8,8)$ for larger $\beta$.
+\end{enumerate}
+\end{corollary}
+
+So the generic count $(4,1)$ of~\cite[Example~2.12]{DS} holds for no disphenoid: for scalene faces there are four global
+maximizers, and four or eight local ones. This is consistent with~\cite[Proposition~2.10]{DS}, by which a
+non-regular simplex has at least two maximizers. For isosceles faces the count $(4,4)$ holds exactly in the middle
+range of Corollary~\ref{cor:disphenoid}(2).
+
+Section~\ref{sec:prelim} collects the distance formulas and the symmetries. Section~\ref{sec:first} proves that an
+interior local maximum has a vertex all of whose edges are nearest. Sections~\ref{sec:acute} and~\ref{sec:obtuse}
+treat acute and non-acute links, Section~\ref{sec:disphenoid} treats disphenoids and Section~\ref{sec:checks} reports
+numerical checks. The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Distances and symmetries}\label{sec:prelim}
+
+We use the hyperboloid model $\Hthree=\{p\in\mathbb R^{3,1}:\langle p,p\rangle=1,\ p_0>0\}$ with
+$\langle p,q\rangle=p_0q_0-p_1q_1-p_2q_2-p_3q_3$, in which $\cosh d(p,q)=\langle p,q\rangle$. An ideal point is
+represented by a future null vector $U$, determined up to a positive factor. For ideal points $U_i,U_j$ put
+$g_{ij}=\langle U_i,U_j\rangle>0$.
+
+\begin{lemma}\label{lem:dist}
+For $p\in\Hthree$ and the complete geodesic $\ell_{ij}$ with ideal endpoints $U_i,U_j$,
+\begin{equation}\label{eq:dist}
+\cosh^2d(p,\ell_{ij})=\frac{2\langle p,U_i\rangle\langle p,U_j\rangle}{g_{ij}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The geodesic is the intersection of $\Hthree$ with the plane $P$ spanned by $U_i,U_j$. The Lorentz-orthogonal
+projection of $p$ to $P$ is $\bar p=(\langle p,U_j\rangle U_i+\langle p,U_i\rangle U_j)/g_{ij}$, since $p-\bar p$ is
+orthogonal to $U_i$ and $U_j$, and $\langle\bar p,\bar p\rangle=2\langle p,U_i\rangle\langle p,U_j\rangle/g_{ij}>0$. For
+$x\in\ell_{ij}$ we have $\langle p,x\rangle=\langle\bar p,x\rangle\ge\sqrt{\langle\bar p,\bar p\rangle}$ by the reverse
+Cauchy--Schwarz inequality for future timelike vectors, with equality at $x=\bar p/\sqrt{\langle\bar p,\bar p\rangle}$.
+Hence $\cosh d(p,\ell_{ij})=\sqrt{\langle\bar p,\bar p\rangle}$, which is~\eqref{eq:dist}.
+\end{proof}
+
+In the upper half-space model with coordinates $(w,h)\in\mathbb C\times(0,\infty)$, the point $(w,h)$ corresponds to
+$p=(1+|w|^2+h^2,\,2w,\,1-|w|^2-h^2)/(2h)$ and the boundary point $B\in\mathbb C$ to the null vector
+$(1+|B|^2,2B,1-|B|^2)$, with $\infty$ corresponding to $(1,0,-1)$. Lemma~\ref{lem:dist} then gives, for the vertical
+geodesic above $B$ and for the geodesic with finite endpoints $B,C$,
+\begin{equation}\label{eq:uhs}
+\sinh d\bigl((w,h),\ell_{B\infty}\bigr)=\frac{|w-B|}{h},\qquad
+\cosh^2d\bigl((w,h),\ell_{BC}\bigr)=\frac{(|w-B|^2+h^2)(|w-C|^2+h^2)}{|B-C|^2h^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:klein}
+Let $\Delta$ have ideal vertices $v_1,\dots,v_4$. Each double transposition of $\{v_1,\dots,v_4\}$ is induced by an
+orientation-preserving isometry of $\Hthree$ that maps $\Delta$ to itself. In particular the link triangles at the
+four vertices are similar, and the isometries of $\Delta$ act transitively on its vertices.
+\end{lemma}
+
+\begin{proof}
+Identify $\partial\Hthree$ with $\hat{\mathbb C}$. The cross-ratio $[a,b;c,e]=\frac{(a-c)(b-e)}{(a-e)(b-c)}$ is unchanged
+when $a\leftrightarrow b$ and $c\leftrightarrow e$ are swapped simultaneously. The M\"obius transformation sending
+$(v_1,v_2,v_3)$ to $(v_2,v_1,v_4)$ preserves cross-ratios, so it sends $v_4$ to the point $x$ with
+$[v_2,v_1;v_4,x]=[v_1,v_2;v_3,v_4]=[v_2,v_1;v_4,v_3]$, that is, to $v_3$. It extends to an isometry of $\Hthree$ that
+permutes the vertices of $\Delta$ and so maps $\Delta$ to itself. The same holds for the other two double
+transpositions, and the three of them together with the identity act transitively on the vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:exist}
+$d(\cdot,\Delta^{(1)})$ attains its maximum on $\Delta$, and every local maximizer lies in $\Delta$ minus its edges.
+\end{lemma}
+
+\begin{proof}
+Put a vertex at $\infty$. Points of $\Delta$ near that vertex have $w$ in the closed link triangle and $h\to\infty$, so
+by~\eqref{eq:uhs} their distance to the three vertical edges tends to $0$. The same holds at every vertex after moving
+it to $\infty$, and $\Delta$ accumulates at the sphere at infinity only at its vertices. So the function, which is
+continuous, positive off the edges and zero on them, attains a positive maximum on a compact part of $\Delta$.
+\end{proof}
+
+\section{The first-order condition}\label{sec:first}
+
+Write $f_e(p)=\cosh^2d(p,\ell_e)$ for an edge $e$. At a point $p$, call the edges at minimal distance \emph{active}.
+
+\begin{lemma}\label{lem:geodesic}
+Let $\gamma(t)$ be a unit-speed geodesic through $p=\gamma(0)$, different from the edge $\ell_e$, $e=ij$. If
+$\frac{d}{dt}f_e(\gamma(t))|_{t=0}=0$, then $f_e\circ\gamma$ has a strict local minimum at $0$.
+\end{lemma}
+
+\begin{proof}
+Write $\gamma(t)=\cosh t\,p+\sinh t\,v$ with $\langle v,v\rangle=-1$, $\langle p,v\rangle=0$. By~\eqref{eq:dist},
+$f_e(\gamma(t))/f_e(p)=(\cosh t+a_i\sinh t)(\cosh t+a_j\sinh t)$ with $a_k=\langle v,U_k\rangle/\langle p,U_k\rangle$.
+In an orthonormal frame with $p=(1,0,0,0)$ one sees $|a_k|\le1$, with equality only if the geodesic $\gamma$ ends at
+$U_k$. The derivative at $0$ is $a_i+a_j$, so it vanishes when $a_j=-a_i$, and then
+$f_e(\gamma(t))/f_e(p)=1+(1-a_i^2)\sinh^2t$. If $|a_i|=1$ then $\gamma$ ends at both $U_i$ and $U_j$, so $\gamma$ is
+the edge itself; otherwise the minimum is strict.
+\end{proof}
+
+\begin{lemma}\label{lem:span}
+Let $p$ be a local maximizer in the interior of $\Delta$, or a point in the relative interior of a face that is
+locally maximal within that face. Then the gradients of $f_e$ over the active edges $e$ positively span the tangent space of
+$\Delta$ (resp.\ of the face) at $p$.
+\end{lemma}
+
+\begin{proof}
+Otherwise there is a nonzero tangent vector $v$ with $\langle\nabla f_e,v\rangle\ge0$ for every active $e$. Along the
+geodesic in direction $v$, each active $f_e$ either increases to first order or, by Lemma~\ref{lem:geodesic}, to
+second order; the geodesic is not an active edge $\ell_e$, since $p\notin\ell_e$. The inactive edges keep a strictly larger distance for small
+$t$. So the distance to the edges increases, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:star}
+At a local maximizer in the interior of $\Delta$ some vertex has all three of its edges active.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:span} at least four edges are active, since positively spanning $\mathbb R^3$ needs four
+vectors. Suppose no vertex has three active edges. The active edges then form a graph on the four vertices with at
+least four edges and maximum degree two, hence a four-cycle, say $12,23,34,41$. By~\eqref{eq:dist},
+$f_{12}f_{34}/(f_{23}f_{41})=g_{23}g_{41}/(g_{12}g_{34})$ is constant on $\Hthree$, so
+$\nabla\log f_{12}+\nabla\log f_{34}-\nabla\log f_{23}-\nabla\log f_{41}=0$. At $p$ the four values $f_e$ are equal,
+so the gradients satisfy a linear relation with coefficients $1,-1,1,-1$. But four vectors that positively span
+$\mathbb R^3$ have rank three, so their linear relations form a line, and this line contains a relation with positive
+coefficients; $(1,-1,1,-1)$ is not proportional to such a relation. This contradiction proves the lemma.
+\end{proof}
+
+\section{Acute link triangles}\label{sec:acute}
+
+\begin{lemma}\label{lem:starpoint}
+Put a vertex $v$ of $\Delta$ at $\infty$; let $L$ have circumcenter $w_0$, circumradius $R$ and longest side $s$. A
+point at which the three edges through $v$ and at least one further edge are active, if it exists, is the point
+$(w_0,\sqrt{s^2-R^2})$ (which requires $s>R$), and there all three vertical edges and exactly the longest sides of $L$ are active. This point lies in the interior of
+$\Delta$ if and only if $L$ is acute.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:uhs} the three vertical edges are equidistant exactly above $w_0$, where $\sinh d=R/h$, i.e.\
+$\cosh^2d=(R^2+h^2)/h^2$. For a side $BC$ of length $a$, \eqref{eq:uhs} gives $\cosh^2d=(R^2+h^2)^2/(a^2h^2)$ above
+$w_0$, which is smallest for the longest side, and equals the vertical value exactly when $h^2=a^2-R^2$. So the fourth
+active edge must be a longest side and $h=\sqrt{s^2-R^2}$; all longest sides are then active. The interior of $\Delta$
+consists of the points above the hemisphere through the three finite vertices whose projection lies in the interior of
+$L$. Since $w_0$ is in the interior of $L$ exactly when $L$ is acute, and then $s=2R\sin\alpha\ge\sqrt3R$, so that
+$h\ge\sqrt2R>R$, the point is interior exactly in the acute case.
+\end{proof}
+
+We call the point of Lemma~\ref{lem:starpoint} the \emph{star point} of $v$. At the star point
+\begin{equation}\label{eq:value}
+\cosh^2d=\frac{R^2+h^2}{h^2}=\frac{s^2}{s^2-R^2}=\frac{4\sin^2\alpha}{4\sin^2\alpha-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:noboundary}
+If $L$ is acute, no point of a face is a local maximizer.
+\end{lemma}
+
+\begin{proof}
+Take a face, put one of its vertices at $\infty$ and let its other vertices be $B,C$, so that the face is the vertical
+half-plane over the segment $[B,C]$; let $D$ be the remaining finite vertex. Since the angle of $L$ at $D$ is acute,
+$D$ lies outside the closed disk with diameter $[B,C]$, so $|w-D|>\min(|w-B|,|w-C|)$ at the midpoint $w$ of $[B,C]$,
+and also at its endpoints; on each half of the segment the difference of the squared distances to $D$ and to the
+nearer endpoint is affine, so the inequality holds on all of $[B,C]$. By~\eqref{eq:uhs} the edge above $D$ is
+therefore strictly farther from every point of the face than one of the two vertical edges of the face. Doing the same
+with each vertex of the face at $\infty$ shows that at every point of the face the edges not in the face are strictly
+farther than the nearest face edge. Now move from a point $p$ of the face along the geodesic orthogonal to the face, into
+$\Delta$, by a distance $t$. For an edge $e$ in the face, $\cosh d$ to $e$ is multiplied by $\cosh t$ (the
+hyperbolic Pythagorean theorem, the foot of the perpendicular from the moved point to $e$ being the foot from $p$). So
+the distance to the face edges increases and, for small $t$, the edges outside the face stay farther. Thus $p$ is not a
+local maximizer.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+By Lemma~\ref{lem:exist} a global maximizer exists and is not on an edge; by Lemma~\ref{lem:noboundary} it is not on
+a face. By Lemmas~\ref{lem:star} and~\ref{lem:starpoint} every interior local maximizer is the star point of some
+vertex. By Lemma~\ref{lem:klein} the star points of the four vertices are carried onto each other by isometries of
+$\Delta$, so they have the same value; since one of them is the global maximizer, all are global maximizers. The
+value is~\eqref{eq:value}. It remains to count. The active edges at the star point of $v$ are the three edges at $v$
+and the edges of $\Delta$ joining the endpoints of a longest side of $L$. If one side of $L$ is longest, only $v$ has
+three active edges; if two sides are longest, they share a vertex $u$ of $L$ and exactly $v$ and $u$ have three
+active edges; if all three are equal, every vertex has three active edges. Since by Lemma~\ref{lem:starpoint} the star
+point of a vertex is the unique point at which its three edges and a further edge are active, a point at which exactly
+$j'$ vertices have three active edges is the star point of each of them. So the four star points coincide in groups of
+$j'=1,2,4$, and the number of distinct maximizers is $4/j'$.
+\end{proof}
+
+\section{Right and obtuse link triangles}\label{sec:obtuse}
+
+If $L$ is right or obtuse, its circumcenter is not in its interior, so by Lemmas~\ref{lem:star} and~\ref{lem:starpoint}
+there is no interior local maximizer, and by Lemma~\ref{lem:exist} every local maximizer lies in the relative interior
+of a face. By Lemma~\ref{lem:klein} the four faces are carried onto each other by isometries of $\Delta$, so it
+suffices to study one face.
+
+Opposite edges of $\Delta$ have equal dihedral angles: for an edge $ij$ and its opposite edge $kl$, the double
+transposition $(ik)(jl)$ of Lemma~\ref{lem:klein} is induced by an isometry of $\Delta$ that maps $ij$ onto $kl$.
+
+Fix a face and let $v$ be the vertex of $\Delta$ not on it. The dihedral angles at the three edges through $v$ are the
+angles of $L$; let $a$ be the vertex of the face joined to $v$ by the edge with the right or obtuse angle. Put $a$ at
+$\infty$, normalize the other two vertices of the face to $0$ and $1$, and write $v=D=u+ib$ with $b>0$. The link at $a$
+is the triangle $(0,1,D)$; its angle at $D$ is the dihedral angle at the edge $av$, which is right or obtuse, so
+$0<u<1$ and $0<b^2\le u(1-u)$, with equality exactly in the right case. The face is the vertical half-plane over
+$[0,1]$, and its relative interior consists of the points $(x,h)$ with $0<x<1$ and $h^2>q:=x(1-x)$.
+
+Only the edge $\infty D$ among the three edges off the face can be nearest. Indeed, put $0$ at $\infty$. The angle at $D$
+of the link at $0$ is the dihedral angle at the edge $0D$, which equals the dihedral angle at the opposite edge
+$1\infty$, that is, the angle of $(0,1,D)$ at $1$, which is acute. The first part of the proof of
+Lemma~\ref{lem:noboundary}, applied with $0$ at $\infty$, shows that the edge $0D$ is strictly farther from every point
+of the face than some edge of the face. The same holds for the edge $1D$.
+
+By~\eqref{eq:uhs}, on the face
+\[
+\begin{gathered}
+\sinh d(\cdot,\ell_{01})=h-\frac qh,\qquad
+\min\{\sinh d(\cdot,\ell_{0\infty}),\sinh d(\cdot,\ell_{1\infty}),\sinh d(\cdot,\ell_{D\infty})\}=\frac{m(x)}h,\\
+m(x)=\min\{x,\,1-x,\,\sqrt{(x-u)^2+b^2}\};
+\end{gathered}
+\]
+the first formula holds because $(x^2+h^2)((1-x)^2+h^2)-h^2=(h^2-q)^2$. For fixed $x$ the first expression increases
+and the second decreases in $h$, so the minimum over the vertical line is largest at $h^2=q+m(x)$, where
+$\sinh^2d=V(x):=m^2/(q+m)$. If a point of the face is a local maximizer in $\Delta$, it is a local maximizer within the
+face, so it is the point $(x,\sqrt{q+m(x)})$ for some $x$ at which $V$ has a local maximum.
+
+By Lemma~\ref{lem:span} a local maximizer within the face has at least three active edges, so two of the three numbers
+in $m(x)$ tie for the minimum. In the right case $D$ lies on the circle with diameter $[0,1]$, so
+$(x-u)^2+b^2=x^2-2ux+u$, and each of the three ties happens only at $x=1/2$. In the obtuse case $D$ lies inside that
+circle, so at $x=1/2$ the distance to $D$ is less than $1/2$, and the ties that can give the minimum are the points where
+the distance to $D$ equals the distance to the nearer endpoint,
+\[
+x_\ell=\frac{u^2+b^2}{2u},\qquad x_r=1-\frac{(1-u)^2+b^2}{2(1-u)},
+\]
+with $x_\ell<1/2<x_r$ because $b^2<u(1-u)$. At either point put $w=\min(x,1-x)$; then $m=w$, $q+m=w(2-w)$ and
+$V=w/(2-w)$, which increases with $w$. Moreover
+\[
+w_\ell-w_r=x_\ell-(1-x_r)=\frac{(1-u)(u^2+b^2)-u\bigl((1-u)^2+b^2\bigr)}{2u(1-u)}
+=\frac{2u-1}{2}\Bigl(1-\frac{b^2}{u(1-u)}\Bigr),
+\]
+so the larger value is at $x_\ell$ if $u>1/2$, at $x_r$ if $u<1/2$, and the two are equal if $u=1/2$. Since the global
+maximum of $\Delta$ is attained on a face, the faces are isometric, and a global maximizer on a face is one of these
+candidates, this gives the global maximizers: one on each face if $L$ is right or obtuse scalene (for an obtuse scalene
+$L$, $u\ne1/2$), and two on each face if $L$ is obtuse isosceles.
+
+\begin{lemma}\label{lem:local}
+In the obtuse case the point of the face above $x_\ell$ is a local maximizer in $\Delta$ if and only if
+$b^2<u^2(2-u)/(1+u)$; the same holds for $x_r$ with $u$ replaced by $1-u$.
+\end{lemma}
+
+\begin{proof}
+On $(0,x_\ell)$ we have $m=x$ and $V=x/(2-x)$, which increases. Just to the right of $x_\ell$,
+$m=\sqrt{(x-u)^2+b^2}$ and $V'=m\,S/(q+m)^2$ with $S=(2q+m)m'-mq'$. At $x=x_\ell$ we have $m=x_\ell$,
+$m'=(x_\ell-u)/x_\ell$ and $q'=1-2x_\ell$, so
+\[
+S(x_\ell)=(3-2x_\ell)(x_\ell-u)-x_\ell(1-2x_\ell)=2x_\ell(1+u)-3u,
+\]
+which is negative exactly when $u^2+b^2<3u^2/(1+u)$, that is, when $b^2<u^2(2-u)/(1+u)$. If $S(x_\ell)<0$, then $V$
+increases to the left of $x_\ell$ and decreases to its right, so $x_\ell$ is a strict local maximum of $V$. If
+$S(x_\ell)>0$, then $V$ increases through $x_\ell$, and the point is not a local maximizer even within the face. If
+$S(x_\ell)=0$, then $S'=(2q+m)m''+m'q'+(m')^2+2m$, and substituting $q'=(2q+m)m'/m$ from $S(x_\ell)=0$ gives
+$S'(x_\ell)=(2q+m)m''+(2q/m+2)(m')^2+2m>0$, since $m''\ge0$; so $S>0$ just to the right of
+$x_\ell$ and $V$ again increases through $x_\ell$.
+
+Suppose $S(x_\ell)<0$ and let $\zeta$ be the point of the face above $x_\ell$. Three edges are active at $\zeta$: the edge $01$,
+whose $\sinh d$ increases with $h$, and the vertical edges over $0$ and over $D$, whose $\sinh d$ decrease with $h$. We
+claim that every nonzero tangent vector $(\xi,\eta)$ of the face decreases some active distance to first order. If
+$\xi=0$, a change of height decreases the distance to $01$ or to the vertical edges. If $\xi>0$, the relevant vertical
+distance is the one to $D$; for fixed $\xi$ the derivatives of the distances to $01$ and to $\infty D$ are an increasing
+and a decreasing affine function of $\eta$, so the largest value of their minimum over $\eta$ is attained where they are equal.
+The points where the two distances are equal form a smooth curve through $\zeta$, namely $h^2=q+m$ with
+$m=\sqrt{(x-u)^2+b^2}$, along which the common value of $\sinh d$ is the right branch of $\sqrt V$; so this best value is
+$\xi\,(\sqrt V)'(x_\ell^+)<0$. The case $\xi<0$ is the same with the edge over $0$ and $(\sqrt V)'(x_\ell^-)>0$. So no
+nonzero tangent vector of the face weakly increases all three active distances, so the three gradients in the face positively span the plane, $0$ lies in the interior of their convex hull, and
+they have a combination with strictly positive coefficients equal to zero. Reflection in the face
+fixes the edges $01$ and $0\infty$, so the derivatives of these two distances in the direction normal to the face vanish,
+while the distance to the edge $\infty D$ decreases in the inward normal direction, because the horizontal distance to
+$D$ decreases ($b>0$). Hence the same positive combination of the three derivatives is negative in every direction with
+a positive inward normal component, and every feasible unit direction strictly decreases some active distance. By
+compactness of the set of feasible unit directions and the strict slack of the inactive edges, $\zeta$ is a strict local
+maximizer in $\Delta$. The statement for $x_r$ follows by the reflection $x\mapsto1-x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)--(4)]
+Right case: the only candidate on a face is $x=1/2$, and it is the global maximizer of the face, so there are four
+maximizers, all global. Obtuse case: on each face the candidates are $x_\ell$ and $x_r$; by Lemma~\ref{lem:local} each is
+a local maximizer exactly when the corresponding inequality in~\eqref{eq:ineq} holds, and the one with the larger value
+always does, since it is a global maximizer. So each face carries one or two local maximizers, and by the isometries of
+Lemma~\ref{lem:klein} the count is the same on every face. If $L$ is isosceles, $u=1/2$, both inequalities hold and
+both candidates are global maximizers.
+\end{proof}
+
+The value at a global maximizer on a face is $\sinh^2\delta=w/(2-w)$ with $w=\max(w_\ell,w_r)$; in the right case $w=1/2$
+and $\cosh^2\delta=4/3$, which is also the limit of~\eqref{eq:value} as $\alpha\to\pi/2$.
+
+\section{Disphenoids}\label{sec:disphenoid}
+
+\begin{lemma}\label{lem:linkmap}
+Let $\Delta$ be an ideal tetrahedron whose Klein model is a disphenoid. Its link triangle has sides proportional to
+the squares of the sides of a face of the disphenoid.
+\end{lemma}
+
+\begin{proof}
+In the upper half-space chart of Section~\ref{sec:prelim}, with $U_\infty=(1,0,-1)$ and $U_B=(1+|B|^2,2B,1-|B|^2)$,
+one computes $g_{B\infty}=2$ and $g_{BC}=2|B-C|^2$, so
+\[
+|B-C|^2=\frac{2g_{BC}}{g_{B\infty}g_{C\infty}}.
+\]
+The right side is unchanged when $U_B$ or $U_C$ is multiplied by a positive factor, and it is invariant under Lorentz
+transformations, which act as isometries. Now represent the vertices of the disphenoid by $U_k=(1,v_k)$ with $v_k$ on
+the unit sphere, so that $g_{kl}=1-v_k\cdot v_l=\tfrac12|v_k-v_l|^2$ is half the squared Euclidean length of the edge
+$kl$. Moving the vertex $i$ to $\infty$ by a Lorentz transformation, the link side between $j$ and $k$ has squared
+length $2g_{jk}/(g_{ij}g_{ik})$ up to a factor depending only on $i$. In a disphenoid opposite edges have equal length, so $g_{jk}=g_{il}$ and
+$2g_{jk}/(g_{ij}g_{ik})=2g_{jk}^2/(g_{ij}g_{ik}g_{il})$. The denominator does not depend on the side, so the link
+side $jk$ is proportional to $g_{jk}$, that is, to the squared length of the edge $jk$, which is a side of a face.
+\end{proof}
+
+\begin{remark}\label{rem:all}
+Every ideal tetrahedron has a disphenoid as a Klein model. Indeed, the three isometries of Lemma~\ref{lem:klein}
+generate a group of order four, whose elements other than the identity are half-turns about three pairwise orthogonal
+geodesics through a common point; moving this point to the center of the ball makes them Euclidean rotations of the
+Klein model, which then has opposite edges of equal length. Equivalently, a triangle with sides $A,B,C$ is the link of
+the disphenoid whose face has sides $\sqrt A,\sqrt B,\sqrt C$, a triangle that is always acute since $A<B+C$. So
+Corollary~\ref{cor:disphenoid} is Theorem~\ref{thm:main} in the coordinates of~\cite[Example~2.12]{DS}.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:disphenoid}]
+The face $(1,z,-1)$ has sides $|z+1|,|z-1|$ and $2$ (up to a common factor), so by Lemma~\ref{lem:linkmap} the link
+triangle has sides proportional to $|z+1|^2,|z-1|^2,4$. A scalene face gives a scalene link, and part~(1) follows from
+Theorem~\ref{thm:main}. For $z=0.3+1.2i$ the link has angles $101.84^\circ,49.98^\circ,28.18^\circ$ (rounded) and only
+one of the two conditions in~\eqref{eq:ineq} holds, giving $(4,4)$; for $z=-0.2+1.1i$ it has angles
+$124.51^\circ,33.09^\circ,22.40^\circ$ and both hold, giving $(8,4)$. For $z=iy$ the link has two sides $1+y^2$ and one
+side $4$, and the apex angle $\beta$ of the face satisfies $\cos\beta=1-2/(1+y^2)$. The two equal sides are the longest
+when $y>\sqrt3$, that is, $\beta<60^\circ$, and the link is then acute with two longest sides, giving $(2,2)$; for
+$y=\sqrt3$ the face is equilateral, giving $(1,1)$. For $1<y<\sqrt3$ the side $4$ is the longest, and the link is acute,
+right or obtuse according as $16$ is less than, equal to or greater than $2(1+y^2)^2$, that is, as $y$ is greater
+than, equal to or less than $\sqrt{2\sqrt2-1}$, or as $\cos\beta$ is greater than, equal to or less than $1-1/\sqrt2$.
+Theorem~\ref{thm:main} gives $(4,4)$ in the first two cases and $(8,8)$ in the third.
+\end{proof}
+
+\section{Numerical checks}\label{sec:checks}
+
+The scripts listed below compute the distance to the six edges directly from~\eqref{eq:dist} in the upper half-space
+model, with one vertex at $\infty$ and a link triangle with prescribed angles. The file \texttt{ideal\_tet.py} sets up
+the tetrahedron and the distance function, and \texttt{fo\_test.py} produces candidate maximizers: it maximizes the
+distance by the Nelder--Mead method from random starting points in $\Delta$ and merges the resulting points that are
+within hyperbolic distance $10^{-4}$ of each other. A first-order condition alone does not decide local maximality
+(at the center of a face of an acute tetrahedron it is satisfied, although that point is not a local maximizer), so
+the script \texttt{check\_candidates.py} tests each candidate $z_0$ directly: it maximizes $\tau$ subject to
+$d(z,\ell_e)\ge\tau$ for the six edges, the four inequalities defining $\Delta$, and $\|z-z_0\|\le r$ in the
+coordinates $(w,\log h)$, by sequential quadratic programming from twelve starting points in the ball, for $r=10^{-2}$
+and $r=10^{-3}$. A candidate is accepted as a local maximizer if no run improves its value by more than $10^{-9}$, and
+the accepted candidates within $10^{-7}$ of the largest value are counted as global maximizers.
+
+The multistart only produces candidates, so with too few starting points a count can be too
+small. With $200$ starting points per case (\texttt{python3 check\_candidates.py 200 3}), the counts of local and global
+maximizers agree with Theorem~\ref{thm:main} in all twelve cases tested: the links with angles $(60,60,60)$,
+$(50,65,65)$, $(70,55,55)$ and $(55,70.5,54.5)$ give $(1,1)$, $(2,2)$, $(4,4)$, $(4,4)$; the right links $(45,45,90)$ and
+$(60,30,90)$ give $(4,4)$; the obtuse isosceles link $(30,30,120)$ gives $(8,8)$; the obtuse scalene links $(40,30,110)$,
+$(20,30,130)$ and $(50,30,100)$ give $(8,4)$, $(8,4)$, $(4,4)$, as~\eqref{eq:ineq} predicts; and the links of the two
+disphenoids in Corollary~\ref{cor:disphenoid}(1) give $(8,4)$ and $(4,4)$ (angles in degrees). Evaluated at the
+centers of the faces of the four acute links, the ball test finds gains between $1.6\cdot10^{-4}$ and
+$2.0\cdot10^{-4}$ for $r=10^{-2}$ and between $1.6\cdot10^{-6}$ and $2.0\cdot10^{-6}$ for $r=10^{-3}$, so these points are rejected. The maximal distances agree with the closed forms to the nine printed digits: for example
+$0.658478948=\operatorname{arccosh}\sqrt{3/2}$ for the regular ideal tetrahedron, $0.549306144=\operatorname{arccosh}
+\sqrt{4/3}$ for both right links, $0.433507363=\operatorname{arcsinh}\sqrt{1/5}$ for the obtuse isosceles link, and the
+value $0.593054509$ found for $(70,55,55)$ agrees with~\eqref{eq:value} at $\alpha=70^\circ$.
+
+\section*{Code availability}
+The scripts and their outputs are in the repository
+\url{https://github.com/yspennstate/ideal-tetrahedron-farthest-points}. They need Python~3 with NumPy and SciPy.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 25 November 2026 a Codex
+agent (OpenAI), working on a list of open problems, proposed the classification of Theorem~\ref{thm:main} with its
+proof outline and a distance check. In December 2026 Claude Opus~5.5 agents (Anthropic), working in Claude Code, wrote
+the independent numerical checks of Section~\ref{sec:checks}, re-derived the distance formulas, the link-triangle map
+of Lemma~\ref{lem:linkmap} and the value~\eqref{eq:value}, read Example~2.12 of~\cite{DS} in the original, and wrote
+the paper; one separate Claude agent then refereed it, and its report led to the local test of
+Section~\ref{sec:checks}, the examples of Corollary~\ref{cor:disphenoid} and Remark~\ref{rem:all}. The question, the disphenoid parametrization and the counts quoted in Section~\ref{sec:intro} are due to
+Duchesne and Simon~\cite{DS}. The author chose the line of problems and directed the work, and is responsible for every
+mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{center}
+\begin{tabular}{p{0.24\linewidth}p{0.68\linewidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$\Delta$, $\Delta^{(1)}$, $\delta(\Delta)$ & ideal tetrahedron, its edges, the largest distance to the edges\\
+$\langle\cdot,\cdot\rangle$, $U_i$, $g_{ij}$ & Lorentz form, null vectors of the vertices, $\langle U_i,U_j\rangle$\\
+$\ell_{ij}$, $f_e$ & the edge with endpoints $i,j$; $\cosh^2$ of the distance to the edge $e$\\
+$(w,h)$ & upper half-space coordinates, $w\in\mathbb C$, $h>0$\\
+$L$, $w_0$, $R$, $s$, $\alpha$ & link triangle, its circumcenter, circumradius, longest side, largest angle\\
+$j$, $j'$ & number of longest sides of $L$; number of vertices with three active edges at a star point\\
+$\bar p$ & Lorentz projection of $p$ to the plane of an edge (Lemma~\ref{lem:dist})\\
+$u$, $b$, $D$ & normalized obtuse (or right) vertex $D=u+ib$ of $L$\\
+$x$, $q$, $m$, $V$ & position on a face, $x(1-x)$, nearest vertical horizontal distance, $\sinh^2$ of the face maximum\\
+$S$ & the function whose sign is that of $V'$ (Lemma~\ref{lem:local})\\
+$\beta$ & apex angle of an isosceles disphenoid face (Corollary~\ref{cor:disphenoid})\\
+$x_\ell$, $x_r$, $w$ & the two tie points on a face and $\min(x,1-x)$ there\\
+$z$, $y$ & disphenoid face parameter $(1,z,-1)$, and $z=iy$ in the isosceles case\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{DS} B.~Duchesne and C.-L.~Simon, \emph{Hyperbolic simplices of maximal inradius}, preprint, 2025,
+\arxiv{2512.17096}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

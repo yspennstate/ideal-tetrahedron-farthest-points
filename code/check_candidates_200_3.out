@@ -1,0 +1,12 @@
+equilateral (60,60,60): candidates 27, local maximizers 1 (predicted 1), global 1 (predicted 1), max distance 0.658478948
+acute, two longest sides (50,65,65): candidates 19, local maximizers 2 (predicted 2), global 2 (predicted 2), max distance 0.620805995
+acute, one longest side (70,55,55): candidates 31, local maximizers 4 (predicted 4), global 4 (predicted 4), max distance 0.593054509
+acute scalene (55,70.5,54.5): candidates 28, local maximizers 4 (predicted 4), global 4 (predicted 4), max distance 0.590735457
+right isosceles (45,45,90): candidates 34, local maximizers 4 (predicted 4), global 4 (predicted 4), max distance 0.549306144
+right scalene (60,30,90): candidates 41, local maximizers 4 (predicted 4), global 4 (predicted 4), max distance 0.549306144
+obtuse isosceles (30,30,120): candidates 43, local maximizers 8 (predicted 8), global 8 (predicted 8), max distance 0.433507363
+obtuse scalene (40,30,110): candidates 36, local maximizers 8 (predicted 8), global 4 (predicted 4), max distance 0.477663973
+obtuse scalene (20,30,130): candidates 44, local maximizers 8 (predicted 8), global 4 (predicted 4), max distance 0.443705420
+obtuse scalene (50,30,100): candidates 44, local maximizers 4 (predicted 4), global 4 (predicted 4), max distance 0.515044666
+obtuse scalene, z=-0.2+1.1i (33.09,22.4,124.51): candidates 31, local maximizers 8 (predicted 8), global 4 (predicted 4), max distance 0.451664492
+obtuse scalene, z=0.3+1.2i (49.98,28.18,101.84): candidates 44, local maximizers 4 (predicted 4), global 4 (predicted 4), max distance 0.511464608
