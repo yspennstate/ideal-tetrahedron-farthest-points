@@ -1,5 +1,7 @@
 # Farthest points from the edges of an ideal tetrahedron
 
+[Paper (PDF)](main.pdf)
+
 Yitzchak Shmalo, December 2026.
 
 DOI: https://doi.org/10.5281/zenodo.24828468
